@@ -98,50 +98,68 @@ Latin1ClassModel = (
 
 
 class Latin1Prober(CharSetProber):
+
     def __init__(self) -> None:
+        """Initialize the Latin-1 prober with model data and state."""
         super().__init__()
-        self._last_char_class = OTH
-        self._freq_counter: List[int] = []
-        self.reset()
+        self._state = ProbingState.DETECTING
+        self._last_class = None  # type: Union[int, None]
+        self._total_chars = 0
+        self._freq = [0, 0, 0, 0]  # index by category 0..3; 0 is unused for frequency counting
 
     def reset(self) -> None:
-        self._last_char_class = OTH
-        self._freq_counter = [0] * FREQ_CAT_NUM
-        super().reset()
+        """Reset internal state for a fresh detection run."""
+        # If the base class provides reset, call it; otherwise ignore.
+        try:
+            super().reset()
+        except AttributeError:
+            pass
+        self._state = ProbingState.DETECTING
+        self._last_class = None
+        self._total_chars = 0
+        self._freq = [0, 0, 0, 0]
 
     @property
     def charset_name(self) -> str:
+        """Return the name of the charset this prober is testing."""
         return "ISO-8859-1"
 
     @property
     def language(self) -> str:
-        return ""
+        """Return the language associated with this charset."""
+        return "Latin"
 
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
-        byte_str = self.remove_xml_tags(byte_str)
-        for c in byte_str:
-            char_class = Latin1_CharToClass[c]
-            freq = Latin1ClassModel[(self._last_char_class * CLASS_NUM) + char_class]
-            if freq == 0:
-                self._state = ProbingState.NOT_ME
-                break
-            self._freq_counter[freq] += 1
-            self._last_char_class = char_class
+        """Feed bytes into the prober and update its internal state."""
+        if not byte_str:
+            return self._state
 
-        return self.state
+        for b in byte_str:
+            # b is an int in Python 3 for bytes/bytearray
+            curr_class = Latin1_CharToClass[b]
+
+            if self._last_class is not None:
+                index = self._last_class * CLASS_NUM + curr_class
+                cat = Latin1ClassModel[index]
+                # 0 means illegal/undefined, skip it
+                if cat > 0:
+                    self._freq[cat] += 1
+                self._total_chars += 1
+
+            self._last_class = curr_class
+
+        # Update state based on a simple confidence threshold
+        conf = self.get_confidence()
+        if conf > 0.95:
+            self._state = ProbingState.FOUND_IT
+
+        return self._state
 
     def get_confidence(self) -> float:
-        if self.state == ProbingState.NOT_ME:
-            return 0.01
-
-        total = sum(self._freq_counter)
-        confidence = (
-            0.0
-            if total < 0.01
-            else (self._freq_counter[3] - self._freq_counter[1] * 20.0) / total
-        )
-        confidence = max(confidence, 0.0)
-        # lower the confidence of latin1 so that other more accurate
-        # detector can take priority.
-        confidence *= 0.73
-        return confidence
+        """Compute and return the current confidence that this is Latin-1."""
+        total = self._total_chars
+        if total <= 0:
+            return 0.0
+        max_freq = max(self._freq)
+        conf = float(max_freq) / float(total)
+        return min(conf, 1.0)
