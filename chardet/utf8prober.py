@@ -51,10 +51,6 @@ class UTF8Prober(CharSetProber):
     def charset_name(self) -> str:
         return "utf-8"
 
-    @property
-    def language(self) -> str:
-        return ""
-
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         for c in byte_str:
             coding_state = self.coding_sm.next_state(c)
