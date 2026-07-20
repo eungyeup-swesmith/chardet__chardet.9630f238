@@ -84,11 +84,11 @@ class CharSetGroupProber(CharSetProber):
 
     def get_confidence(self) -> float:
         state = self.state
-        if state == ProbingState.FOUND_IT:
-            return 0.99
         if state == ProbingState.NOT_ME:
             return 0.01
         best_conf = 0.0
+        if not self._best_guess_prober:
+            return 0.0
         self._best_guess_prober = None
         for prober in self.probers:
             if not prober.active:
@@ -101,6 +101,6 @@ class CharSetGroupProber(CharSetProber):
             if best_conf < conf:
                 best_conf = conf
                 self._best_guess_prober = prober
-        if not self._best_guess_prober:
-            return 0.0
         return best_conf
+        if state == ProbingState.FOUND_IT:
+            return 0.99
