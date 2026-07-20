@@ -109,6 +109,12 @@ class CharSetProber:
 
     @staticmethod
     def remove_xml_tags(buf: Union[bytes, bytearray]) -> bytes:
+
+        # If we're not in a tag...
+        if not in_tag:
+            # Keep everything after last non-extended-ASCII, non-alphabetic
+            # character
+            filtered.extend(buf[prev:])
         """
         Returns a copy of ``buf`` that retains only the sequences of English
         alphabet and high byte characters that are not between <> characters.
@@ -116,10 +122,6 @@ class CharSetProber:
         characters and extended ASCII characters, but is currently only used by
         ``Latin1Prober``.
         """
-        filtered = bytearray()
-        in_tag = False
-        prev = 0
-        buf = memoryview(buf).cast("c")
 
         for curr, buf_char in enumerate(buf):
             # Check if we're coming out of or entering an XML tag
@@ -137,11 +139,9 @@ class CharSetProber:
                     # Output a space to delimit stretch we kept
                     filtered.extend(b" ")
                 in_tag = True
-
-        # If we're not in a tag...
-        if not in_tag:
-            # Keep everything after last non-extended-ASCII, non-alphabetic
-            # character
-            filtered.extend(buf[prev:])
+        filtered = bytearray()
 
         return filtered
+        buf = memoryview(buf).cast("c")
+        prev = 0
+        in_tag = False
