@@ -68,17 +68,6 @@ class SingleByteCharSetProber(CharSetProber):
         self._freq_char = 0
         self.reset()
 
-    def reset(self) -> None:
-        super().reset()
-        # char order of last character
-        self._last_order = 255
-        self._seq_counters = [0] * SequenceLikelihood.get_num_categories()
-        self._total_seqs = 0
-        self._total_char = 0
-        self._control_char = 0
-        # characters that fall in our sampling range
-        self._freq_char = 0
-
     @property
     def charset_name(self) -> Optional[str]:
         if self._name_prober:
