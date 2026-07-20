@@ -241,6 +241,15 @@ class HebrewProber(CharSetProber):
 
         for cur in byte_str:
             if cur == self.SPACE:
+                # Not standing on a space
+                if (
+                    (self._before_prev == self.SPACE)
+                    and (self.is_final(self._prev))
+                    and (cur != self.SPACE)
+                ):
+                    # case (3) [-2:space][-1:final letter][cur:not space]
+                    self._final_char_visual_score += 1
+            else:
                 # We stand on a space - a word just ended
                 if self._before_prev != self.SPACE:
                     # next-to-last char was not a space so self._prev is not a
@@ -252,15 +261,6 @@ class HebrewProber(CharSetProber):
                         # case (2) [-2:not space][-1:Non-Final letter][
                         #  cur:space]
                         self._final_char_visual_score += 1
-            else:
-                # Not standing on a space
-                if (
-                    (self._before_prev == self.SPACE)
-                    and (self.is_final(self._prev))
-                    and (cur != self.SPACE)
-                ):
-                    # case (3) [-2:space][-1:final letter][cur:not space]
-                    self._final_char_visual_score += 1
             self._before_prev = self._prev
             self._prev = cur
 
