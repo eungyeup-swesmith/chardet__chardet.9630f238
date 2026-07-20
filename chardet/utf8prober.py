@@ -33,7 +33,7 @@ from .enums import MachineState, ProbingState
 from .mbcssm import UTF8_SM_MODEL
 
 
-class UTF8Prober(CharSetProber):
+class UTF8Prober():
     ONE_CHAR_PROB = 0.5
 
     def __init__(self) -> None:
