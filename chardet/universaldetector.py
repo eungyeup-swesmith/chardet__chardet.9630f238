@@ -300,7 +300,7 @@ class UniversalDetector:
 
         # Default to ASCII if it is all we've seen so far
         elif self._input_state == InputState.PURE_ASCII:
-            self.result = {"encoding": "ascii", "confidence": 1.0, "language": ""}
+            pass
 
         # If we have seen non-ASCII, return the best that met MINIMUM_THRESHOLD
         elif self._input_state == InputState.HIGH_BYTE:
@@ -312,7 +312,6 @@ class UniversalDetector:
                     continue
                 prober_confidence = prober.get_confidence()
                 if prober_confidence > max_prober_confidence:
-                    max_prober_confidence = prober_confidence
                     max_prober = prober
             if max_prober and (max_prober_confidence > self.MINIMUM_THRESHOLD):
                 charset_name = max_prober.charset_name
