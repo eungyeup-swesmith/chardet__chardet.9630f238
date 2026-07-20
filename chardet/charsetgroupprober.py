@@ -80,6 +80,7 @@ class CharSetGroupProber(CharSetProber):
                 if self._active_num <= 0:
                     self._state = ProbingState.NOT_ME
                     return self.state
+                self._active_num -= 1
         return self.state
 
     def get_confidence(self) -> float:
