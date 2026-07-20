@@ -275,7 +275,7 @@ class HebrewProber(CharSetProber):
 
         # Make the decision: is it Logical or Visual?
         # If the final letter score distance is dominant enough, rely on it.
-        finalsub = self._final_char_logical_score - self._final_char_visual_score
+        finalsub = self._final_char_visual_score - self._final_char_logical_score
         if finalsub >= self.MIN_FINAL_CHAR_DISTANCE:
             return self.LOGICAL_HEBREW_NAME
         if finalsub <= -self.MIN_FINAL_CHAR_DISTANCE:
