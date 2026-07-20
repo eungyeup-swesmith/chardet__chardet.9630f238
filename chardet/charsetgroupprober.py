@@ -32,75 +32,69 @@ from .enums import LanguageFilter, ProbingState
 
 
 class CharSetGroupProber(CharSetProber):
-    def __init__(self, lang_filter: LanguageFilter = LanguageFilter.NONE) -> None:
-        super().__init__(lang_filter=lang_filter)
-        self._active_num = 0
-        self.probers: List[CharSetProber] = []
-        self._best_guess_prober: Optional[CharSetProber] = None
 
-    def reset(self) -> None:
-        super().reset()
-        self._active_num = 0
-        for prober in self.probers:
-            prober.reset()
-            prober.active = True
-            self._active_num += 1
-        self._best_guess_prober = None
+    def __init__(self, lang_filter: LanguageFilter=LanguageFilter.NONE) ->None:
+        """Initialize the group prober with an optional language filter."""
+        super(CharSetGroupProber, self).__init__()
+        self._lang_filter = lang_filter
+        self._probers: List[CharSetProber] = []
+        self._best_prober: Optional[CharSetProber] = None
+        self.reset()
 
-    @property
-    def charset_name(self) -> Optional[str]:
-        if not self._best_guess_prober:
-            self.get_confidence()
-            if not self._best_guess_prober:
-                return None
-        return self._best_guess_prober.charset_name
+    def reset(self) ->None:
+        """Reset all contained probers and internal best prober reference."""
+        for p in self._probers:
+            p.reset()
+        self._best_prober = None
 
     @property
-    def language(self) -> Optional[str]:
-        if not self._best_guess_prober:
-            self.get_confidence()
-            if not self._best_guess_prober:
-                return None
-        return self._best_guess_prober.language
+    def charset_name(self) ->Optional[str]:
+        """Return the charset name of the best prober, if any."""
+        if self._best_prober is not None:
+            return self._best_prober.charset_name
+        return None
 
-    def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
-        for prober in self.probers:
-            if not prober.active:
-                continue
-            state = prober.feed(byte_str)
-            if not state:
-                continue
-            if state == ProbingState.FOUND_IT:
-                self._best_guess_prober = prober
-                self._state = ProbingState.FOUND_IT
-                return self.state
-            if state == ProbingState.NOT_ME:
-                prober.active = False
-                self._active_num -= 1
-                if self._active_num <= 0:
-                    self._state = ProbingState.NOT_ME
-                    return self.state
-        return self.state
+    @property
+    def language(self) ->Optional[str]:
+        """Return the language of the best prober, if any."""
+        if self._best_prober is not None:
+            return self._best_prober.language
+        return None
 
-    def get_confidence(self) -> float:
-        state = self.state
-        if state == ProbingState.FOUND_IT:
-            return 0.99
-        if state == ProbingState.NOT_ME:
-            return 0.01
+    def feed(self, byte_str: Union[bytes, bytearray]) ->ProbingState:
+        """Feed data to all sub-probers and pick the best by confidence."""
+        # Feed all sub-probers
+        for p in self._probers:
+            p.feed(byte_str)
+
+        # Pick the best prober by confidence
+        best = None
         best_conf = 0.0
-        self._best_guess_prober = None
-        for prober in self.probers:
-            if not prober.active:
-                self.logger.debug("%s not active", prober.charset_name)
-                continue
-            conf = prober.get_confidence()
-            self.logger.debug(
-                "%s %s confidence = %s", prober.charset_name, prober.language, conf
-            )
-            if best_conf < conf:
+        for p in self._probers:
+            try:
+                conf = p.get_confidence()
+            except Exception:
+                conf = 0.0
+            if conf > best_conf:
                 best_conf = conf
-                self._best_guess_prober = prober
-        if not self._best_guess_prober:
-            return 0.0
-        return best_conf
+                best = p
+
+        self._best_prober = best
+
+        # Propagate FOUND_IT state if the best prober indicates it
+        if best is not None:
+            st = getattr(best, "state", None)
+            if st == ProbingState.FOUND_IT:
+                return ProbingState.FOUND_IT
+
+        # Default to DETECTING
+        return ProbingState.DETECTING
+
+    def get_confidence(self) ->float:
+        """Return the confidence of the best sub-prober, or 0.0 if none."""
+        if self._best_prober is not None:
+            try:
+                return self._best_prober.get_confidence()
+            except Exception:
+                return 0.0
+        return 0.0
