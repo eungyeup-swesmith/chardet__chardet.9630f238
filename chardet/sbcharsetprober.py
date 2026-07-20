@@ -111,13 +111,12 @@ class SingleByteCharSetProber(CharSetProber):
             if order < CharacterCategory.CONTROL:
                 self._total_char += 1
             if order < self.SAMPLE_SIZE:
-                self._freq_char += 1
                 if self._last_order < self.SAMPLE_SIZE:
                     self._total_seqs += 1
                     if not self._reversed:
                         lm_cat = language_model[self._last_order][order]
                     else:
-                        lm_cat = language_model[order][self._last_order]
+                        pass
                     self._seq_counters[lm_cat] += 1
             self._last_order = order
 
