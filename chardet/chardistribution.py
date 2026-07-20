@@ -99,22 +99,27 @@ class CharDistributionAnalysis:
                 if 512 > self._char_to_freq_order[order]:
                     self._freq_chars += 1
 
-    def get_confidence(self) -> float:
+    def get_confidence(self) ->float:
         """return confidence based on existing data"""
-        # if we didn't receive any character in our consideration range,
-        # return negative answer
-        if self._total_chars <= 0 or self._freq_chars <= self.MINIMUM_DATA_THRESHOLD:
-            return self.SURE_NO
+        if self._total_chars <= self.MINIMUM_DATA_THRESHOLD:
+            # Not enough data to make any decision
+            return 0.0
 
-        if self._total_chars != self._freq_chars:
-            r = self._freq_chars / (
-                (self._total_chars - self._freq_chars) * self.typical_distribution_ratio
-            )
-            if r < self.SURE_YES:
-                return r
+        # If we don't have a lot of data yet, use a conservative check
+        if self._total_chars <= self.ENOUGH_DATA_THRESHOLD:
+            ratio = float(self._freq_chars) / float(self._total_chars)
+            if ratio > self.typical_distribution_ratio:
+                return self.SURE_YES
+            else:
+                return self.SURE_NO
 
-        # normalize confidence (we don't want to be 100% sure)
-        return self.SURE_YES
+        # We have enough data, return the observed frequency ratio, clamped to [SURE_NO, SURE_YES]
+        ratio = float(self._freq_chars) / float(self._total_chars)
+        if ratio > self.SURE_YES:
+            ratio = self.SURE_YES
+        if ratio < self.SURE_NO:
+            ratio = self.SURE_NO
+        return ratio
 
     def got_enough_data(self) -> bool:
         # It is not necessary to receive all data to draw conclusion.
