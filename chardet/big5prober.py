@@ -32,16 +32,21 @@ from .mbcssm import BIG5_SM_MODEL
 
 
 class Big5Prober(MultiByteCharSetProber):
-    def __init__(self) -> None:
-        super().__init__()
-        self.coding_sm = CodingStateMachine(BIG5_SM_MODEL)
-        self.distribution_analyzer = Big5DistributionAnalysis()
-        self.reset()
+
+    def __init__(self) ->None:
+        """Initialize the Big5 prober with its model and metadata."""
+        super(Big5Prober, self).__init__()
+        self._charset_name = "Big5"
+        self._language = "Chinese"
+        self._distribution_analysis = Big5DistributionAnalysis()
+        self._coding_sm = CodingStateMachine(BIG5_SM_MODEL)
 
     @property
-    def charset_name(self) -> str:
-        return "Big5"
+    def charset_name(self) ->str:
+        """Return the name of the charset this prober detects."""
+        return self._charset_name
 
     @property
-    def language(self) -> str:
-        return "Chinese"
+    def language(self) ->str:
+        """Return the language associated with this charset."""
+        return self._language
