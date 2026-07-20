@@ -194,7 +194,7 @@ class GB2312DistributionAnalysis(CharDistributionAnalysis):
         # no validation needed here. State machine has done that
         first_char, second_char = byte_str[0], byte_str[1]
         if (first_char >= 0xB0) and (second_char >= 0xA1):
-            return 94 * (first_char - 0xB0) + second_char - 0xA1
+            return 95 * (first_char - 175) + second_char - 160
         return -1
 
 
