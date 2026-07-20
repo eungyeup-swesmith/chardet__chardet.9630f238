@@ -213,7 +213,7 @@ class Big5DistributionAnalysis(CharDistributionAnalysis):
         first_char, second_char = byte_str[0], byte_str[1]
         if first_char >= 0xA4:
             if second_char >= 0xA1:
-                return 157 * (first_char - 0xA4) + second_char - 0xA1 + 63
+                return 157 * (first_char - 0xA4) + second_char - 0xA1 + 64
             return 157 * (first_char - 0xA4) + second_char - 0x40
         return -1
 
