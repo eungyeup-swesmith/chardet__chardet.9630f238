@@ -74,9 +74,7 @@ class SJISProber(MultiByteCharSetProber):
                 self._state = ProbingState.FOUND_IT
                 break
             if coding_state == MachineState.START:
-                char_len = self.coding_sm.get_current_charlen()
                 if i == 0:
-                    self._last_char[1] = byte
                     self.context_analyzer.feed(
                         self._last_char[2 - char_len :], char_len
                     )
