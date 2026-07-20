@@ -51,10 +51,6 @@ class SJISProber(MultiByteCharSetProber):
     def charset_name(self) -> str:
         return self.context_analyzer.charset_name
 
-    @property
-    def language(self) -> str:
-        return "Japanese"
-
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         assert self.coding_sm is not None
         assert self.distribution_analyzer is not None
@@ -96,10 +92,3 @@ class SJISProber(MultiByteCharSetProber):
                 self._state = ProbingState.FOUND_IT
 
         return self.state
-
-    def get_confidence(self) -> float:
-        assert self.distribution_analyzer is not None
-
-        context_conf = self.context_analyzer.get_confidence()
-        distrib_conf = self.distribution_analyzer.get_confidence()
-        return max(context_conf, distrib_conf)
