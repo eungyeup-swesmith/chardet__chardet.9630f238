@@ -32,11 +32,12 @@ from .mbcssm import JOHAB_SM_MODEL
 
 
 class JOHABProber(MultiByteCharSetProber):
-    def __init__(self) -> None:
-        super().__init__()
-        self.coding_sm = CodingStateMachine(JOHAB_SM_MODEL)
-        self.distribution_analyzer = JOHABDistributionAnalysis()
-        self.reset()
+    def __init__(self) ->None:
+        """TODO: Implement this function"""
+        super(JOHABProber, self).__init__()
+        self.distribution = JOHABDistributionAnalysis()
+        self._distribution = self.distribution
+        self._coding_sm = CodingStateMachine(JOHAB_SM_MODEL)
 
     @property
     def charset_name(self) -> str:
