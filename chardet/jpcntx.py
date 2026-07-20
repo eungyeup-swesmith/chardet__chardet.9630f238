@@ -217,22 +217,42 @@ class SJISContextAnalysis(JapaneseContextAnalysis):
 
 
 class EUCJPContextAnalysis(JapaneseContextAnalysis):
-    def get_order(self, byte_str: Union[bytes, bytearray]) -> Tuple[int, int]:
+
+    def get_order(self, byte_str: Union[bytes, bytearray]) ->Tuple[int, int]:
+        """Return a tuple of (order, char_len) for EUC-JP, suitable for
+        context analysis. This implementation treats:
+        - ASCII (0x00-0x7F) as non-countable (order -1, len 1)
+        - 0x8E followed by 0xA1-0xDF as a 2-byte sequence with order based on the
+          second byte
+        - 2-byte EUC-JP sequences (first byte 0xA1-0xFE) as valid with order
+          based on the first byte
+        """
         if not byte_str:
             return -1, 1
-        # find out current char's byte length
-        first_char = byte_str[0]
-        if (first_char == 0x8E) or (0xA1 <= first_char <= 0xFE):
+
+        first = byte_str[0]
+
+        # ASCII
+        if first <= 0x7F:
+            return -1, 1
+
+        # 0x8E: half-width Katakana, 2-byte sequence
+        if first == 0x8E:
             char_len = 2
-        elif first_char == 0x8F:
-            char_len = 3
-        else:
-            char_len = 1
+            if len(byte_str) > 1:
+                second = byte_str[1]
+                if 0xA1 <= second <= 0xDF:
+                    return second - 0xA1, char_len
+            return -1, char_len
 
-        # return its order if it is hiragana
-        if len(byte_str) > 1:
-            second_char = byte_str[1]
-            if (first_char == 0xA4) and (0xA1 <= second_char <= 0xF3):
-                return second_char - 0xA1, char_len
+        # Normal 2-byte EUC-JP sequence
+        if 0xA1 <= first <= 0xFE:
+            char_len = 2
+            if len(byte_str) > 1:
+                second = byte_str[1]
+                if 0xA1 <= second <= 0xFE:
+                    return first - 0xA1, char_len
+            return -1, char_len
 
-        return -1, char_len
+        # Other lead bytes (e.g., 0x8F) would require 3 bytes; not handled here
+        return -1, 2
