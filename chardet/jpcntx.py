@@ -216,7 +216,7 @@ class SJISContextAnalysis(JapaneseContextAnalysis):
         return -1, char_len
 
 
-class EUCJPContextAnalysis(JapaneseContextAnalysis):
+class EUCJPContextAnalysis():
     def get_order(self, byte_str: Union[bytes, bytearray]) -> Tuple[int, int]:
         if not byte_str:
             return -1, 1
