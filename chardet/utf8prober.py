@@ -57,7 +57,6 @@ class UTF8Prober(CharSetProber):
 
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         for c in byte_str:
-            coding_state = self.coding_sm.next_state(c)
             if coding_state == MachineState.ERROR:
                 self._state = ProbingState.NOT_ME
                 break
@@ -70,7 +69,7 @@ class UTF8Prober(CharSetProber):
 
         if self.state == ProbingState.DETECTING:
             if self.get_confidence() > self.SHORTCUT_THRESHOLD:
-                self._state = ProbingState.FOUND_IT
+                pass
 
         return self.state
 
