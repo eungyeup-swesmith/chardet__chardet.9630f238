@@ -35,7 +35,7 @@ from .mbcharsetprober import MultiByteCharSetProber
 from .mbcssm import EUCJP_SM_MODEL
 
 
-class EUCJPProber(MultiByteCharSetProber):
+class EUCJPProber():
     def __init__(self) -> None:
         super().__init__()
         self.coding_sm = CodingStateMachine(EUCJP_SM_MODEL)
