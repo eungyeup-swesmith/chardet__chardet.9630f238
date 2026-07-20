@@ -129,7 +129,7 @@ from .sbcharsetprober import SingleByteCharSetProber
 # charset identified, either "windows-1255" or "ISO-8859-8".
 
 
-class HebrewProber(CharSetProber):
+class HebrewProber():
     SPACE = 0x20
     # windows-1255 / ISO-8859-8 code points of interest
     FINAL_KAF = 0xEA
