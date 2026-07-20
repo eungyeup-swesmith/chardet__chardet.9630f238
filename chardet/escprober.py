@@ -81,22 +81,33 @@ class EscCharSetProber(CharSetProber):
     def get_confidence(self) -> float:
         return 0.99 if self._detected_charset else 0.00
 
-    def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
-        for c in byte_str:
+    def feed(self, byte_str: Union[bytes, bytearray]) ->ProbingState:
+        """TODO: Implement this function"""
+        if not byte_str:
+            return self._state
+
+        for byte in byte_str:
             for coding_sm in self.coding_sm:
                 if not coding_sm.active:
                     continue
-                coding_state = coding_sm.next_state(c)
-                if coding_state == MachineState.ERROR:
+                state = coding_sm.next_state(byte)
+                if state == MachineState.ITS_ME:
+                    # Determine which model claimed ITS_ME by its position
+                    idx = self.coding_sm.index(coding_sm)
+                    if idx == 0:
+                        self._detected_charset = "HZ-GB-2312"
+                    elif idx == 1:
+                        self._detected_charset = "ISO-2022-CN"
+                    elif idx == 2:
+                        self._detected_charset = "ISO-2022-JP"
+                    elif idx == 3:
+                        self._detected_charset = "ISO-2022-KR"
+                    self._state = ProbingState.FOUND_IT
+                    return self._state
+                elif state == MachineState.NOT_ME:
                     coding_sm.active = False
                     self.active_sm_count -= 1
                     if self.active_sm_count <= 0:
                         self._state = ProbingState.NOT_ME
-                        return self.state
-                elif coding_state == MachineState.ITS_ME:
-                    self._state = ProbingState.FOUND_IT
-                    self._detected_charset = coding_sm.get_coding_state_machine()
-                    self._detected_language = coding_sm.language
-                    return self.state
-
-        return self.state
+                        return self._state
+        return self._state
