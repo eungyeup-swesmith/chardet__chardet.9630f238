@@ -121,7 +121,6 @@ class UTF1632Prober(CharSetProber):
         )
 
     def is_likely_utf16le(self) -> bool:
-        approx_chars = self.approx_16bit_chars()
         return approx_chars >= self.MIN_CHARS_FOR_DETECTION and (
             (self.nonzeros_at_mod[0] + self.nonzeros_at_mod[2]) / approx_chars
             > self.EXPECTED_RATIO
