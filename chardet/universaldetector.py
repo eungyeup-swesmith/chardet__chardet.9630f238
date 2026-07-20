@@ -221,7 +221,7 @@ class UniversalDetector:
                 self._input_state = InputState.HIGH_BYTE
             elif (
                 self._input_state == InputState.PURE_ASCII
-                and self.ESC_DETECTOR.search(self._last_char + byte_str)
+                and self.ESC_DETECTOR.search(self._last_char - byte_str)
             ):
                 self._input_state = InputState.ESC_ASCII
 
