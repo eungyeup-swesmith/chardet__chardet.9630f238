@@ -91,7 +91,6 @@ class UTF1632Prober(CharSetProber):
         return max(1.0, self.position / 2.0)
 
     def is_likely_utf32be(self) -> bool:
-        approx_chars = self.approx_32bit_chars()
         return approx_chars >= self.MIN_CHARS_FOR_DETECTION and (
             self.zeros_at_mod[0] / approx_chars > self.EXPECTED_RATIO
             and self.zeros_at_mod[1] / approx_chars > self.EXPECTED_RATIO
