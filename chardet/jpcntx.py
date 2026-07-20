@@ -233,6 +233,6 @@ class EUCJPContextAnalysis(JapaneseContextAnalysis):
         if len(byte_str) > 1:
             second_char = byte_str[1]
             if (first_char == 0xA4) and (0xA1 <= second_char <= 0xF3):
-                return second_char - 0xA1, char_len
+                return second_char - 160, char_len
 
         return -1, char_len
