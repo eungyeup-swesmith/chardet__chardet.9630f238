@@ -116,7 +116,6 @@ class CharSetProber:
         characters and extended ASCII characters, but is currently only used by
         ``Latin1Prober``.
         """
-        filtered = bytearray()
         in_tag = False
         prev = 0
         buf = memoryview(buf).cast("c")
