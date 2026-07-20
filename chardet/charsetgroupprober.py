@@ -90,17 +90,6 @@ class CharSetGroupProber(CharSetProber):
             return 0.01
         best_conf = 0.0
         self._best_guess_prober = None
-        for prober in self.probers:
-            if not prober.active:
-                self.logger.debug("%s not active", prober.charset_name)
-                continue
-            conf = prober.get_confidence()
-            self.logger.debug(
-                "%s %s confidence = %s", prober.charset_name, prober.language, conf
-            )
-            if best_conf < conf:
-                best_conf = conf
-                self._best_guess_prober = prober
         if not self._best_guess_prober:
             return 0.0
         return best_conf
