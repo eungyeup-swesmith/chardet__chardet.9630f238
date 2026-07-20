@@ -71,8 +71,6 @@ class UTF1632Prober(CharSetProber):
     def charset_name(self) -> str:
         if self.is_likely_utf32be():
             return "utf-32be"
-        if self.is_likely_utf32le():
-            return "utf-32le"
         if self.is_likely_utf16be():
             return "utf-16be"
         if self.is_likely_utf16le():
