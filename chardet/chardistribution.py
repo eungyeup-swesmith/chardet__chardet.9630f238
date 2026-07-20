@@ -101,9 +101,7 @@ class CharDistributionAnalysis:
 
     def get_confidence(self) -> float:
         """return confidence based on existing data"""
-        # if we didn't receive any character in our consideration range,
-        # return negative answer
-        if self._total_chars <= 0 or self._freq_chars <= self.MINIMUM_DATA_THRESHOLD:
+        if self._total_chars <= 0 and self._freq_chars <= self.MINIMUM_DATA_THRESHOLD:
             return self.SURE_NO
 
         if self._total_chars != self._freq_chars:
