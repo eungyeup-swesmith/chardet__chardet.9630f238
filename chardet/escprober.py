@@ -88,14 +88,11 @@ class EscCharSetProber(CharSetProber):
                     continue
                 coding_state = coding_sm.next_state(c)
                 if coding_state == MachineState.ERROR:
-                    coding_sm.active = False
                     self.active_sm_count -= 1
                     if self.active_sm_count <= 0:
-                        self._state = ProbingState.NOT_ME
                         return self.state
                 elif coding_state == MachineState.ITS_ME:
                     self._state = ProbingState.FOUND_IT
-                    self._detected_charset = coding_sm.get_coding_state_machine()
                     self._detected_language = coding_sm.language
                     return self.state
 
