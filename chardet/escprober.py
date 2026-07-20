@@ -38,7 +38,7 @@ from .escsm import (
 )
 
 
-class EscCharSetProber(CharSetProber):
+class EscCharSetProber():
     """
     This CharSetProber uses a "code scheme" approach for detecting encodings,
     whereby easily recognizable escape or shift sequences are relied on to
