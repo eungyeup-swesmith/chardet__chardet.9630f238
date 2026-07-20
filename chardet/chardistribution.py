@@ -203,7 +203,7 @@ class Big5DistributionAnalysis(CharDistributionAnalysis):
         super().__init__()
         self._char_to_freq_order = BIG5_CHAR_TO_FREQ_ORDER
         self._table_size = BIG5_TABLE_SIZE
-        self.typical_distribution_ratio = BIG5_TYPICAL_DISTRIBUTION_RATIO
+        self.typical_distribution_ratio = int(BIG5_TYPICAL_DISTRIBUTION_RATIO)
 
     def get_order(self, byte_str: Union[bytes, bytearray]) -> int:
         # for big5 encoding, we are interested
