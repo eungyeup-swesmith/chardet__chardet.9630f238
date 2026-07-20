@@ -141,22 +141,29 @@ class SingleByteCharSetProber(CharSetProber):
 
         return self.state
 
-    def get_confidence(self) -> float:
-        r = 0.01
-        if self._total_seqs > 0:
-            r = (
-                (
-                    self._seq_counters[SequenceLikelihood.POSITIVE]
-                    + 0.25 * self._seq_counters[SequenceLikelihood.LIKELY]
-                )
-                / self._total_seqs
-                / self._model.typical_positive_ratio
-            )
-            # The more control characters (proportionnaly to the size
-            # of the text), the less confident we become in the current
-            # charset.
-            r = r * (self._total_char - self._control_char) / self._total_char
-            r = r * self._freq_char / self._total_char
-            if r >= 1.0:
-                r = 0.99
-        return r
+    def get_confidence(self) ->float:
+        """Compute a simple confidence score based on observed sequence categories."""
+        if self._total_seqs <= 0:
+            return 0.0
+
+        n = len(self._seq_counters)
+        if n == 0:
+            return 0.0
+
+        max_index = n - 1
+        total = float(self._total_seqs)
+
+        weighted = 0.0
+        for idx in range(n):
+            if max_index > 0:
+                ratio = idx / max_index
+            else:
+                ratio = 0.0
+            weighted += self._seq_counters[idx] * ratio
+
+        conf = weighted / total
+        if conf > 1.0:
+            conf = 1.0
+        if conf < 0.0:
+            conf = 0.0
+        return conf
