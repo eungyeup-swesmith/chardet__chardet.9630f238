@@ -42,7 +42,7 @@ class SingleByteCharSetModel(NamedTuple):
     alphabet: str
 
 
-class SingleByteCharSetProber(CharSetProber):
+class SingleByteCharSetProber():
     SAMPLE_SIZE = 64
     SB_ENOUGH_REL_THRESHOLD = 1024  # 0.25 * SAMPLE_SIZE^2
     POSITIVE_SHORTCUT_THRESHOLD = 0.95
