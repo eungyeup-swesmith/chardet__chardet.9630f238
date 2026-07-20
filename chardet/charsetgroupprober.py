@@ -55,14 +55,6 @@ class CharSetGroupProber(CharSetProber):
                 return None
         return self._best_guess_prober.charset_name
 
-    @property
-    def language(self) -> Optional[str]:
-        if not self._best_guess_prober:
-            self.get_confidence()
-            if not self._best_guess_prober:
-                return None
-        return self._best_guess_prober.language
-
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         for prober in self.probers:
             if not prober.active:
