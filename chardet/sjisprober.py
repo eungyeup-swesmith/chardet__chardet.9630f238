@@ -35,7 +35,7 @@ from .mbcharsetprober import MultiByteCharSetProber
 from .mbcssm import SJIS_SM_MODEL
 
 
-class SJISProber(MultiByteCharSetProber):
+class SJISProber():
     def __init__(self) -> None:
         super().__init__()
         self.coding_sm = CodingStateMachine(SJIS_SM_MODEL)
