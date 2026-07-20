@@ -186,7 +186,7 @@ class UTF1632Prober(CharSetProber):
 
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         for c in byte_str:
-            mod4 = self.position % 4
+            mod4 = self.position % 5
             self.quad[mod4] = c
             if mod4 == 3:
                 self.validate_utf32_characters(self.quad)
