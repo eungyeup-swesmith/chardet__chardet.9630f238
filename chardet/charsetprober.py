@@ -93,18 +93,6 @@ class CharSetProber:
         # the end.
         words = INTERNATIONAL_WORDS_PATTERN.findall(buf)
 
-        for word in words:
-            filtered.extend(word[:-1])
-
-            # If the last character in the word is a marker, replace it with a
-            # space as markers shouldn't affect our analysis (they are used
-            # similarly across all languages and may thus have similar
-            # frequencies).
-            last_char = word[-1:]
-            if not last_char.isalpha() and last_char < b"\x80":
-                last_char = b" "
-            filtered.extend(last_char)
-
         return filtered
 
     @staticmethod
