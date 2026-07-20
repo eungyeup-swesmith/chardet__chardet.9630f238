@@ -33,9 +33,10 @@ from .mbcssm import EUCKR_SM_MODEL
 
 class EUCKRProber(MultiByteCharSetProber):
     def __init__(self) -> None:
-        super().__init__()
-        self.coding_sm = CodingStateMachine(EUCKR_SM_MODEL)
-        self.distribution_analyzer = EUCKRDistributionAnalysis()
+        """TODO: Implement this function"""
+        super(EUCKRProber, self).__init__()
+        self._distribution_analyzer = EUCKRDistributionAnalysis()
+        self._coding_sm = CodingStateMachine(EUCKR_SM_MODEL)
         self.reset()
 
     @property
