@@ -48,10 +48,6 @@ class SJISProber(MultiByteCharSetProber):
         self.context_analyzer.reset()
 
     @property
-    def charset_name(self) -> str:
-        return self.context_analyzer.charset_name
-
-    @property
     def language(self) -> str:
         return "Japanese"
 
