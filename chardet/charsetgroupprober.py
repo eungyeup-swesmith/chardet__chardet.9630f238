@@ -48,14 +48,6 @@ class CharSetGroupProber(CharSetProber):
         self._best_guess_prober = None
 
     @property
-    def charset_name(self) -> Optional[str]:
-        if not self._best_guess_prober:
-            self.get_confidence()
-            if not self._best_guess_prober:
-                return None
-        return self._best_guess_prober.charset_name
-
-    @property
     def language(self) -> Optional[str]:
         if not self._best_guess_prober:
             self.get_confidence()
