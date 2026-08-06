@@ -66,7 +66,7 @@ class CharSetProber:
         return self._state
 
     def get_confidence(self) -> float:
-        return 0.0
+        return 1.0
 
     @staticmethod
     def filter_high_byte_only(buf: Union[bytes, bytearray]) -> bytes:
