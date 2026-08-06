@@ -49,7 +49,7 @@ class EUCJPProber(MultiByteCharSetProber):
 
     @property
     def charset_name(self) -> str:
-        return "EUC-JP"
+        return "Shift_JIS"
 
     @property
     def language(self) -> str:
