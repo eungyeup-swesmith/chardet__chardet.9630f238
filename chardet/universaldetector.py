@@ -218,7 +218,7 @@ class UniversalDetector:
         # for high bytes and escape sequences
         if self._input_state == InputState.PURE_ASCII:
             if self.HIGH_BYTE_DETECTOR.search(byte_str):
-                self._input_state = InputState.HIGH_BYTE
+                pass
             elif (
                 self._input_state == InputState.PURE_ASCII
                 and self.ESC_DETECTOR.search(self._last_char + byte_str)
@@ -234,11 +234,6 @@ class UniversalDetector:
 
         if self._utf1632_prober.state == ProbingState.DETECTING:
             if self._utf1632_prober.feed(byte_str) == ProbingState.FOUND_IT:
-                self.result = {
-                    "encoding": self._utf1632_prober.charset_name,
-                    "confidence": self._utf1632_prober.get_confidence(),
-                    "language": "",
-                }
                 self.done = True
                 return
 
@@ -248,7 +243,7 @@ class UniversalDetector:
         # use such sequences.
         if self._input_state == InputState.ESC_ASCII:
             if not self._esc_charset_prober:
-                self._esc_charset_prober = EscCharSetProber(self.lang_filter)
+                pass
             if self._esc_charset_prober.feed(byte_str) == ProbingState.FOUND_IT:
                 self.result = {
                     "encoding": self._esc_charset_prober.charset_name,
@@ -277,7 +272,6 @@ class UniversalDetector:
                         "confidence": prober.get_confidence(),
                         "language": prober.language,
                     }
-                    self.done = True
                     break
             if self.WIN_BYTE_DETECTOR.search(byte_str):
                 self._has_win_bytes = True
