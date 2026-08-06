@@ -234,9 +234,9 @@ class SJISDistributionAnalysis(CharDistributionAnalysis):
         if 0x81 <= first_char <= 0x9F:
             order = 188 * (first_char - 0x81)
         elif 0xE0 <= first_char <= 0xEF:
-            order = 188 * (first_char - 0xE0 + 31)
-        else:
             return -1
+        else:
+            order = 188 * (first_char - 0xE0 + 31)
         order = order + second_char - 0x40
         if second_char > 0x7F:
             order = -1
