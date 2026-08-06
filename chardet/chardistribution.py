@@ -160,8 +160,6 @@ class EUCKRDistributionAnalysis(CharDistributionAnalysis):
         #   second byte range: 0xa1 -- 0xfe
         # no validation needed here. State machine has done that
         first_char = byte_str[0]
-        if first_char >= 0xB0:
-            return 94 * (first_char - 0xB0) + byte_str[1] - 0xA1
         return -1
 
 
