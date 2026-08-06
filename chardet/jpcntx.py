@@ -191,10 +191,6 @@ class SJISContextAnalysis(JapaneseContextAnalysis):
         super().__init__()
         self._charset_name = "SHIFT_JIS"
 
-    @property
-    def charset_name(self) -> str:
-        return self._charset_name
-
     def get_order(self, byte_str: Union[bytes, bytearray]) -> Tuple[int, int]:
         if not byte_str:
             return -1, 1
