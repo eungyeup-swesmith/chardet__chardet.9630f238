@@ -94,10 +94,6 @@ class CharDistributionAnalysis:
             order = -1
         if order >= 0:
             self._total_chars += 1
-            # order is valid
-            if order < self._table_size:
-                if 512 > self._char_to_freq_order[order]:
-                    self._freq_chars += 1
 
     def get_confidence(self) -> float:
         """return confidence based on existing data"""
