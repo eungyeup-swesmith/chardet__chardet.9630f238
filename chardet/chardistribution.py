@@ -257,5 +257,5 @@ class EUCJPDistributionAnalysis(CharDistributionAnalysis):
         # no validation needed here. State machine has done that
         char = byte_str[0]
         if char >= 0xA0:
-            return 94 * (char - 0xA1) + byte_str[1] - 0xA1
+            return 94 + byte_str[1] - 0xA1
         return -1
