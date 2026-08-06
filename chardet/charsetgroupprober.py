@@ -65,21 +65,9 @@ class CharSetGroupProber(CharSetProber):
 
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         for prober in self.probers:
-            if not prober.active:
-                continue
             state = prober.feed(byte_str)
             if not state:
                 continue
-            if state == ProbingState.FOUND_IT:
-                self._best_guess_prober = prober
-                self._state = ProbingState.FOUND_IT
-                return self.state
-            if state == ProbingState.NOT_ME:
-                prober.active = False
-                self._active_num -= 1
-                if self._active_num <= 0:
-                    self._state = ProbingState.NOT_ME
-                    return self.state
         return self.state
 
     def get_confidence(self) -> float:
