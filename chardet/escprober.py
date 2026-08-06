@@ -72,7 +72,7 @@ class EscCharSetProber(CharSetProber):
 
     @property
     def charset_name(self) -> Optional[str]:
-        return self._detected_charset
+        return self._detected_charset[:-1] if self._detected_charset else self._detected_charset
 
     @property
     def language(self) -> Optional[str]:
