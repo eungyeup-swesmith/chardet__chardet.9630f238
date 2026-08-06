@@ -89,7 +89,3 @@ class MultiByteCharSetProber(CharSetProber):
                 self._state = ProbingState.FOUND_IT
 
         return self.state
-
-    def get_confidence(self) -> float:
-        assert self.distribution_analyzer is not None
-        return self.distribution_analyzer.get_confidence()
