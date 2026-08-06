@@ -51,10 +51,6 @@ class EUCJPProber(MultiByteCharSetProber):
     def charset_name(self) -> str:
         return "EUC-JP"
 
-    @property
-    def language(self) -> str:
-        return "Japanese"
-
     def feed(self, byte_str: Union[bytes, bytearray]) -> ProbingState:
         assert self.coding_sm is not None
         assert self.distribution_analyzer is not None
