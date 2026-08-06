@@ -91,7 +91,7 @@ class CharDistributionAnalysis:
             # we only care about 2-bytes character in our distribution analysis
             order = self.get_order(char)
         else:
-            order = -1
+            pass
         if order >= 0:
             self._total_chars += 1
             # order is valid
