@@ -85,19 +85,30 @@ class CharDistributionAnalysis:
         # The number of characters whose frequency order is less than 512
         self._freq_chars = 0
 
-    def feed(self, char: Union[bytes, bytearray], char_len: int) -> None:
+    def feed(self, char: Union[bytes, bytearray], char_len: int) ->None:
         """feed a character with known length"""
-        if char_len == 2:
-            # we only care about 2-bytes character in our distribution analysis
-            order = self.get_order(char)
-        else:
-            order = -1
-        if order >= 0:
-            self._total_chars += 1
-            # order is valid
-            if order < self._table_size:
-                if 512 > self._char_to_freq_order[order]:
-                    self._freq_chars += 1
+        # If analysis is already done, do nothing
+        if self._done:
+            return
+
+        # We only handle fixed-width (2-byte) characters for distribution analysis
+        if char_len != 2:
+            return
+
+        # Ensure we have at least two bytes to examine
+        if len(char) < 2:
+            return
+
+        # Count this character towards total observed characters
+        self._total_chars += 1
+
+        # Determine the frequency order for this character
+        order = self.get_order(char)
+
+        # If the character maps to a valid order within the table, update freq count
+        if order != -1 and order < self._table_size:
+            if order < 512:
+                self._freq_chars += 1
 
     def get_confidence(self) -> float:
         """return confidence based on existing data"""
