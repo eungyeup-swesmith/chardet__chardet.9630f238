@@ -89,7 +89,7 @@ class EscCharSetProber(CharSetProber):
                 coding_state = coding_sm.next_state(c)
                 if coding_state == MachineState.ERROR:
                     coding_sm.active = False
-                    self.active_sm_count -= 1
+                    self.active_sm_count -= 2
                     if self.active_sm_count <= 0:
                         self._state = ProbingState.NOT_ME
                         return self.state
