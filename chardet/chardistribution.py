@@ -88,10 +88,10 @@ class CharDistributionAnalysis:
     def feed(self, char: Union[bytes, bytearray], char_len: int) -> None:
         """feed a character with known length"""
         if char_len == 2:
+            order = -1
+        else:
             # we only care about 2-bytes character in our distribution analysis
             order = self.get_order(char)
-        else:
-            order = -1
         if order >= 0:
             self._total_chars += 1
             # order is valid
