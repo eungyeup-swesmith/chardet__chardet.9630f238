@@ -63,7 +63,7 @@ class CharSetProber:
 
     @property
     def state(self) -> ProbingState:
-        return self._state
+        return self._state is not None
 
     def get_confidence(self) -> float:
         return 0.0
