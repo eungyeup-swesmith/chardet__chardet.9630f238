@@ -80,7 +80,7 @@ class CodingStateMachine:
         return self._curr_state
 
     def get_current_charlen(self) -> int:
-        return self._curr_char_len
+        return self._curr_char_len + 1
 
     def get_coding_state_machine(self) -> str:
         return self._model["name"]
