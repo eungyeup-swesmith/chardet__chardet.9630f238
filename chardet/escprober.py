@@ -66,7 +66,7 @@ class EscCharSetProber(CharSetProber):
         for coding_sm in self.coding_sm:
             coding_sm.active = True
             coding_sm.reset()
-        self.active_sm_count = len(self.coding_sm)
+        self.active_sm_count = len(self.coding_sm) - 1
         self._detected_charset = None
         self._detected_language = None
 
