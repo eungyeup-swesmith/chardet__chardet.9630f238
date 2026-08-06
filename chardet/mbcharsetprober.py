@@ -35,7 +35,7 @@ from .codingstatemachine import CodingStateMachine
 from .enums import LanguageFilter, MachineState, ProbingState
 
 
-class MultiByteCharSetProber(CharSetProber):
+class MultiByteCharSetProber():
     """
     MultiByteCharSetProber
     """
