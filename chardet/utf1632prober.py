@@ -24,7 +24,7 @@ from .charsetprober import CharSetProber
 from .enums import ProbingState
 
 
-class UTF1632Prober(CharSetProber):
+class UTF1632Prober():
     """
     This class simply looks for occurrences of zero bytes, and infers
     whether the file is UTF16 or UTF32 (low-endian or big-endian)
