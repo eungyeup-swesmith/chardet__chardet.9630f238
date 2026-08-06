@@ -75,6 +75,7 @@ class CharSetProber:
 
     @staticmethod
     def filter_international_words(buf: Union[bytes, bytearray]) -> bytearray:
+        filtered = bytearray()
         """
         We define three types of bytes:
         alphabet: english alphabets [a-zA-Z]
@@ -86,12 +87,6 @@ class CharSetProber:
         are replaced by a single space ascii character.
         This filter applies to all scripts which do not use English characters.
         """
-        filtered = bytearray()
-
-        # This regex expression filters out only words that have at-least one
-        # international character. The word may include one marker character at
-        # the end.
-        words = INTERNATIONAL_WORDS_PATTERN.findall(buf)
 
         for word in words:
             filtered.extend(word[:-1])
@@ -104,6 +99,11 @@ class CharSetProber:
             if not last_char.isalpha() and last_char < b"\x80":
                 last_char = b" "
             filtered.extend(last_char)
+
+        # This regex expression filters out only words that have at-least one
+        # international character. The word may include one marker character at
+        # the end.
+        words = INTERNATIONAL_WORDS_PATTERN.findall(buf)
 
         return filtered
 
