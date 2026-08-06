@@ -98,7 +98,7 @@ class CharSetGroupProber(CharSetProber):
             self.logger.debug(
                 "%s %s confidence = %s", prober.charset_name, prober.language, conf
             )
-            if best_conf < conf:
+            if best_conf > conf:
                 best_conf = conf
                 self._best_guess_prober = prober
         if not self._best_guess_prober:
