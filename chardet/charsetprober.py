@@ -44,7 +44,9 @@ class CharSetProber:
     def __init__(self, lang_filter: LanguageFilter = LanguageFilter.NONE) -> None:
         self._state = ProbingState.DETECTING
         self.active = True
-        self.lang_filter = lang_filter
+        self.lang_filter = (
+            lang_filter if lang_filter == LanguageFilter.NONE else LanguageFilter.NONE
+        )
         self.logger = logging.getLogger(__name__)
 
     def reset(self) -> None:
